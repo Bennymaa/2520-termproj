@@ -5,12 +5,23 @@ const router = express.Router();
 
 router.get("/list", async (req, res) => {
   // ⭐ TODO
-  res.render("subs");
+  const subs = await database.getSubs();
+
+  subs.sort((a, b) => a.localeCompare(b));
+
+  res.render("subs", { subs });
 });
 
 router.get("/show/:subname", async (req, res) => {
   // ⭐ TODO
-  res.render("sub");
+  const subname = req.params.subname;
+  const posts = await database.getPosts(Infinity, subname);
+
+  res.render("sub", {
+    posts,
+    subname,
+    user: req.user,
+  });
 });
 
 export default router;

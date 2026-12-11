@@ -5,6 +5,15 @@ import {
   getUserById,
 } from "../controller/userController";
 
+declare global {
+  namespace Express {
+    interface User {
+      id: number;
+      uname: string;
+    }
+  }
+}
+
 // ⭐ TODO: Passport Types
 const localLogin = new LocalStrategy(
   {
@@ -24,14 +33,14 @@ const localLogin = new LocalStrategy(
 );
 
 // ⭐ TODO: Passport Types
-passport.serializeUser(function (user: any, done: any) {
-  console.log("serialize: " + user.id);
+passport.serializeUser<number>((user: any, done: any) => {
   done(null, user.id);
 });
 
 // ⭐ TODO: Passport Types
-passport.deserializeUser(function (id: any, done: any) {
-  const user = getUserById(id);
+passport.deserializeUser<number>(async (id: any, done: any) => {
+  const user = await getUserById(id);
+  
   if (user) {
     done(null, user);
   } else {

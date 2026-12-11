@@ -18,7 +18,19 @@
         <a role="button" href="/posts">Home</a>
       </div>
       <div>
-        <p>Implement this page yourself. It is from subs.ejs</p>
+        <ul>
+
+          <% subs.forEach(sub => { %>
+          
+          <li>
+            <a href="/subs/show/<%= encodeURIComponent(sub) %>">
+              <%= sub %>
+            </a>
+          </li>
+          
+          <% }) %>
+
+        </ul>
       </div>
     </main>
   </body>

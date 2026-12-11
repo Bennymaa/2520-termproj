@@ -75,9 +75,8 @@ function getUser(id) {
   return users[id];
 }
 
-function getUserByUsername(uname: any) {
-  return getUser(
-    Object.values(users).filter((user) => user.uname === uname)[0].id
+function getUserByUsername(uname: string) {
+  return Object.values(users).find((user) => user.uname === uname
   );
 }
 
@@ -101,7 +100,7 @@ function decoratePost(post) {
  * @param {*} n how many posts to get, defaults to 5
  * @param {*} sub which sub to fetch, defaults to all subs
  */
-function getPosts(n = 5, sub = undefined) {
+function getPosts(n = 5, sub: string | undefined = undefined) {
   let allPosts = Object.values(posts);
   if (sub) {
     allPosts = allPosts.filter((post) => post.subgroup === sub);
@@ -110,12 +109,16 @@ function getPosts(n = 5, sub = undefined) {
   return allPosts.slice(0, n);
 }
 
-function getPost(id) {
+function getPost(id: number) {
+  if (!posts[id]) {
+    return undefined;
+  }
+
   return decoratePost(posts[id]);
 }
 
 function addPost(title, link, creator, description, subgroup) {
-  let id = Math.max(...Object.keys(posts).map(Number)) + 1;
+  let id = Math.max(100, ...Object.keys(posts).map(Number)) + 1;
   let post = {
     id,
     title,
@@ -131,22 +134,38 @@ function addPost(title, link, creator, description, subgroup) {
 
 function editPost(post_id, changes = {}) {
   let post = posts[post_id];
-  if (changes.title) {
+
+  if (changes.title !== undefined) {
     post.title = changes.title;
   }
-  if (changes.link) {
+
+  if (changes.link !== undefined) {
     post.link = changes.link;
   }
-  if (changes.description) {
+
+  if (changes.description !== undefined) {
     post.description = changes.description;
   }
-  if (changes.subgroup) {
+
+  if (changes.subgroup !== undefined) {
     post.subgroup = changes.subgroup;
   }
 }
 
-function deletePost(post_id) {
+function deletePost(post_id: number) {
   delete posts[post_id];
+
+  for (const id of Object.keys(comments)) {
+    if (comments[id].post_id === post_id) {
+      delete comments[id];
+    }
+  }
+
+  for (let i = votes.length - 1; i >= 0; i--) {
+    if (votes[i].post_id === post_id) {
+      votes.splice(i, 1);
+    }
+  }
 }
 
 function getSubs() {
@@ -154,7 +173,7 @@ function getSubs() {
 }
 
 function addComment(post_id, creator, description) {
-  let id = Math.max(...Object.keys(comments).map(Number)) + 1;
+  let id = Math.max(9000, ...Object.keys(comments).map(Number)) + 1;
   let comment = {
     id,
     post_id: Number(post_id),
@@ -165,6 +184,29 @@ function addComment(post_id, creator, description) {
   comments[id] = comment;
   return comment;
 }
+
+function setVote(user_id: number, post_id: number, value: number) {
+  const index = votes.findIndex(
+    (vote) =>
+      vote.user_id === user_id &&
+      vote.post_id === post_id
+  );
+
+  if (index !== -1) {
+    votes.splice(index, 1);
+  }
+
+  if (value !== 0) {
+    votes.push({
+      user_id,
+      post_id,
+      value,
+    });
+  }
+}
+
+
+
 
 export {
   debug,
@@ -178,4 +220,5 @@ export {
   getSubs,
   addComment,
   decoratePost,
+  setVote,
 };

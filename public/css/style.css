@@ -3,3 +3,18 @@
   justify-content: space-between;
   align-items: flex-start;
 }
+
+.vote-button {
+  background-color: transparent;
+  color: inherit;
+}
+
+.vote-button.active-up {
+  background-color: green;
+  color: white;
+}
+
+.vote-button.active-down {
+  background-color: red;
+  color: white;
+}

@@ -5,19 +5,20 @@ export const getUserByEmailIdAndPassword = async (
   password: string
 ) => {
   let user = db.getUserByUsername(uname);
-  if (user) {
-    if (user.password === password) {
-      return user;
-    } else {
-      return null;
-    }
+
+  if (user && user.password === password) {
+    return user;
   }
+
+  return null;
 };
 
-export const getUserById = async (id: string) => {
+export const getUserById = async (id: number) => {
   let user = db.getUser(id);
+
   if (user) {
     return user;
   }
+  
   return null;
 };

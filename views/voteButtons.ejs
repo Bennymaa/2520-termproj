@@ -1,0 +1,43 @@
+<%
+  const total = post.votes.reduce(
+    (sum, vote) => sum + vote.value, 0
+  );
+
+  const myVote = user
+    ? post.votes.find(vote => vote.user_id === user.id)
+    : undefined;
+
+  const currentVote = myVote ? myVote.value : 0;
+%>
+
+<div class="voting">
+
+  <% if (user) { %>
+
+    <form action="/posts/vote/<%= post.id %>" method="post">
+
+      <button
+        type="submit"
+        name="setvoteto"
+        value="<%= currentVote === 1 ? 0 : 1 %>"
+        class="vote-button <%= currentVote === 1 ? 'active-up' : '' %>"
+      >
+        +
+      </button>
+
+      <button
+        type="submit"
+        name="setvoteto"
+        value="<%= currentVote === -1 ? 0 : -1 %>"
+        class="vote-button <%= currentVote === -1 ? 'active-down' : '' %>"
+      >
+        -
+      </button>
+
+    </form>
+
+  <% } %>
+
+  <span>Votes: <%= total %></span>
+
+</div>

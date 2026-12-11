@@ -18,7 +18,33 @@
         <a role="button" href="/posts">Home</a>
       </div>
       <div>
-        <p>Implement this page yourself. It is from sub.ejs</p>
+        <h2><%= subname %></h2>
+
+        <a href="/subs/list">All Subgroups</a>
+
+        <% if (posts.length === 0) { %>
+
+        <p>No posts found.</p>
+
+        <% } %>
+
+          <% posts.forEach(post => { %>
+
+            <div class="individualPost">
+
+              <a href="/posts/show/<%= post.id %>">
+                <%= post.title %>
+              </a>
+
+              <p>Posted by: <%= post.creator.uname %></p>
+
+              <p><%= post.description %></p>
+
+              <%- include("voteButtons", { post, user }) %>
+
+            </div>
+
+          <% }) %>
       </div>
     </main>
   </body>

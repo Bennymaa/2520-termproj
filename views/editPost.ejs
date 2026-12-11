@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.classless.min.css"
+  />
+
+  <link href="/css/style.css" rel="stylesheet" />
+
+  <title>Edit Post</title>
+</head>
+
+<body>
+  <main>
+
+    <div class="authOptions">
+      <h1>Edit Post</h1>
+      <a role="button" href="/posts">Home</a>
+    </div>
+
+    <form action="/posts/edit/<%= post.id %>" method="post">
+
+      <label>Title</label>
+      <input
+        type="text"
+        name="title"
+        value="<%= post.title %>"
+        required
+      />
+
+        <label>Link</label>
+        <input
+          type="url"
+          name="link"
+          value="<%= post.link %>"
+        />
+
+      <label>Description</label>
+      <textarea name="description"><%= post.description %></textarea>
+
+      <label>Subgroup</label>
+      <input
+        type="text"
+        name="subgroup"
+        value="<%= post.subgroup %>"
+        required
+      />
+
+      <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="/posts/show/<%= post.id %>">Cancel</a>
+
+  </main>
+</body>
+
+</html>

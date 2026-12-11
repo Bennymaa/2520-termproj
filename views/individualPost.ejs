@@ -18,7 +18,75 @@
         <a role="button" href="/posts">Home</a>
       </div>
       <div>
-        <p>Implement this page yourself. It is from individualPost.ejs</p>
+        <h2><%= post.title %></h2>
+
+        <p>Posted by: <%= post.creator.uname %></p>
+
+        <p>
+          Subgroup:
+          <a href="/subs/show/<%= encodeURIComponent(post.subgroup) %>">
+            <%= post.subgroup %>
+          </a>
+        </p>
+
+        <p><%= post.description %></p>
+
+        <a href="<%= post.link %>">Visit Link</a>
+
+        <p>
+          Posted on:
+          <%= new Date(post.timestamp).toLocaleString() %>
+        </p>
+
+        <%- include("voteButtons", { post, user }) %>
+
+        <% if (user && user.id === post.creator.id) { %>
+          <a role="button" href="/posts/edit/<%= post.id %>">
+            Edit
+          </a>
+
+          <a role="button" href="/posts/deleteconfirm/<%= post.id %>">
+            Delete
+          </a>
+
+          <% } %>
+
+          <hr />
+
+          <h2>Comments</h2>
+
+          <% post.comments.forEach(comment => { %>
+            
+            <article>
+              <strong><%= comment.creator.uname %></strong>
+
+              <p><%= comment.description %></p>
+
+              <small>
+                <%= new Date(comment.timestamp).toLocaleString() %>
+              </small>
+            </article>
+
+            <% }) %>
+            <% if  (user) { %>
+
+              <form action="/posts/comment-create/<%= post.id %>" method="post">
+
+                <textarea
+                name="description"
+                placeholder="Write a comment"
+                required
+                ></textarea>
+
+                <button type="submit">Add Comment</button>
+
+              </form>
+
+              <% } else { %>
+
+                <a href="/auth/login">Login to comment</a>
+
+              <% } %>
       </div>
     </main>
   </body>
